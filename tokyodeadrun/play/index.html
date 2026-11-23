@@ -5,78 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>TOKYO DEAD RUN ブラウザ版</title>
-  <meta name="description" content="ゾンビであふれた夜の東京を駆け抜ける3Dランアクション。スマホでもPCでもブラウザですぐ遊べる！" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="TOKYO DEAD RUN ブラウザ版" />
-  <meta property="og:description" content="ゾンビであふれた夜の東京を駆け抜ける3Dランアクション。スマホでもPCでもブラウザですぐ遊べる！" />
-  <meta property="og:url" content="https://cedric1963y-lab.github.io/tokyodeadrun/play/" />
-  <meta property="og:image" content="https://cedric1963y-lab.github.io/tokyodeadrun/play/og.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="icon.png" />
-  <link rel="apple-touch-icon" href="icon.png" />
-  <script>window.__TDR_WEB = true; window.__mockAdMobReward = true;
-  (function(){var f=window.fetch;window.fetch=function(u){if(typeof u==='string'&&/^\/(test)?log\?/.test(u))return Promise.resolve(new Response(''));return f.apply(this,arguments);};})();</script>
+  <title>TOKYO DEAD RUN - 封鎖首都・疾走脱出</title>
 
   <!-- ES Module Import Map (Local Three.js 0.169.0 + @pixiv/three-vrm 3.1.2 for Offline App) -->
-<style>html,body{background:#04040a;}#tdr-fatal{position:fixed;inset:0;z-index:2147483647;background:#04040a;color:#fff;display:none;align-items:center;justify-content:center;padding:24px;font-family:system-ui,"Yu Gothic UI","Meiryo",sans-serif;text-align:center}#tdr-fatal .b{max-width:560px}#tdr-fatal h2{font-size:18px;line-height:1.6;margin:0 0 12px;color:#ff4d6d}#tdr-fatal p{font-size:14px;line-height:1.7;margin:0 0 10px;color:#dde}#tdr-fatal small{display:block;font-size:11px;color:#889;word-break:break-all;margin-top:12px}#tdr-fatal a{color:#6fd6ff}</style>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Orbitron:wght@700;900&display=swap" media="print" onload="this.media='all'" />
-  <script>
-  (function(){
-    window.__tdrReady=false;
-    function show(title,msg,detail){
-      function go(){
-        var d=document.getElementById('tdr-fatal');
-        if(!d){d=document.createElement('div');d.id='tdr-fatal';document.body.appendChild(d);}
-        d.innerHTML='<div class="b"><h2></h2><p></p><p><a href="./">再読み込み</a>　/　<a href="https://apps.apple.com/jp/app/tokyo-dead-run/id6825663927" target="_blank" rel="noopener">App Storeでアプリ版を見る</a></p><small></small></div>';
-        d.querySelector('h2').textContent=title;d.querySelectorAll('p')[0].textContent=msg;d.querySelector('small').textContent=detail||'';
-        d.style.display='flex';
-      }
-      if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
-    }
-    window.__tdrFatal=show;
-    var GENERIC='読み込みに失敗しました。ChromeかEdgeの最新版で開いてみてください';
-    var GLMSG='この端末/ブラウザは3D表示に対応していません（ハードウェアアクセラレーションをオンにしてください）';
-    var shown=false;
-    function fail(detail){
-      if(shown||window.__tdrReady)return;shown=true;
-      var isGL=/webgl/i.test(String(detail));
-      show(isGL?GLMSG:GENERIC,isGL?'Chrome/Edgeの「設定 → システム → グラフィックアクセラレーションを使用する」をオンにして、ブラウザを再起動してください。':'Ctrl+F5（Macは⌘+Shift+R）で再読み込みしても直らない場合は、別のブラウザでお試しください。',String(detail).slice(0,300));
-    }
-    window.addEventListener('error',function(e){
-      if(e&&e.target&&e.target!==window&&e.target.tagName){ if(e.target.tagName==='SCRIPT')fail('script load error: '+(e.target.src||''));return; }
-      fail((e&&e.message?e.message:'error')+(e&&e.filename?' @ '+e.filename.split('/').pop()+':'+e.lineno:''));
-    },true);
-    window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;fail('Unhandled: '+(r&&(r.stack||r.message)||r));});
-    // WebGL check
-    try{
-      var c=document.createElement('canvas');
-      var gl=c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl');
-      if(!gl){shown=true;show(GLMSG,'Chrome/Edgeの「設定 → システム → グラフィックアクセラレーションを使用する」をオンにして、ブラウザを再起動してください。','WebGL unavailable');}
-    }catch(err){shown=true;show(GLMSG,'','WebGL check error: '+err);}
-    // import map / ES module support
-    try{
-      if(!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap'))&&!shown){shown=true;show(GENERIC,'お使いのブラウザが古いため動作しません。','importmap not supported: '+navigator.userAgent);}
-    }catch(_){}
-    // mark ready when loading badge finishes; warn if stuck
-    document.addEventListener('DOMContentLoaded',function(){
-      var b=document.getElementById('vrm-status');if(!b)return;
-      var chk=function(){if(/準備完了/.test(b.textContent))window.__tdrReady=true;};
-      new MutationObserver(chk).observe(b,{childList:true,characterData:true,subtree:true});chk();
-      setTimeout(function(){if(!window.__tdrReady&&!shown){b.textContent='⏳ 読み込みに時間がかかっています…（通信環境をご確認ください）';}},45000);
-    });
-  })();
-  </script>
   <script type="importmap">
   {
     "imports": {
-      "three": "./lib/three.module.js?v=20261023b",
+      "three": "./lib/three.module.js",
       "three/addons/": "./lib/addons/",
-      "@pixiv/three-vrm": "./lib/three-vrm.module.min.js?v=20261023b"
+      "@pixiv/three-vrm": "./lib/three-vrm.module.min.js"
     }
   }
   </script>
@@ -98,6 +35,7 @@
   </script>
 
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700;900&family=Orbitron:wght@700;900&display=swap');
 
     :root {
       --sat: env(safe-area-inset-top, 0px);
@@ -743,7 +681,8 @@
       background: radial-gradient(ellipse at 50% 35%, rgba(0, 245, 212, 0.04) 0%, rgba(5, 6, 14, 0.15) 50%, rgba(4, 5, 10, 0.92) 100%);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      padding: calc(8px + var(--sat, 0px)) 12px calc(54px + var(--sab, 0px)) 12px;
+      /* Banner + home indicator clearance so 「決定して戻る」 is never covered */
+      padding: calc(8px + var(--sat, 0px)) 12px calc(110px + var(--sab, 0px)) 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -751,6 +690,7 @@
       pointer-events: none;
       box-sizing: border-box;
       overflow: hidden;
+      z-index: 60; /* above #touch-controls (50) so closet UI always receives taps */
     }
 
     /* 1. Slim 1-Line Header */
@@ -944,6 +884,10 @@
       font-size: 12px;
       font-weight: 900;
       border-radius: 6px;
+      pointer-events: auto;
+      position: relative;
+      z-index: 2;
+      min-height: 44px;
     }
 
     /* Sub Button Row (IAP & Restore) */
@@ -1188,47 +1132,58 @@
       }
     }
 
-    /* Phase D: Boss Warning Banner ("BOSS" + Boss Name in large red text for 2s) */
+    /* Phase D: Boss Warning Banner（2026-10-25修正: 画面中央の大きな表示 → 画面上部の細い半透明の帯。約1.5秒でフェードアウト） */
     #boss-warning-banner {
       position: fixed;
-      top: 40%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.95);
-      width: min(92vw, 680px);
-      background: rgba(18, 2, 6, 0.86);
-      border-top: 2px solid #ff2a5a;
-      border-bottom: 2px solid #ff2a5a;
-      box-shadow: 0 0 40px rgba(255, 30, 56, 0.55);
-      padding: 20px 24px;
+      top: calc(max(14px, env(safe-area-inset-top, 14px)) + 64px); /* ボスHPバーのすぐ下 */
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-height: 15vh;
+      overflow: hidden;
+      box-sizing: border-box;
+      background: rgba(18, 2, 6, 0.42);
+      border-top: 1px solid rgba(255, 42, 90, 0.7);
+      border-bottom: 1px solid rgba(255, 42, 90, 0.7);
+      padding: 4px 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
       text-align: center;
       z-index: 28;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+      transform: translateY(-6px);
+      transition: opacity 0.4s ease-out, transform 0.25s ease-out;
     }
 
     #boss-warning-banner.visible {
       opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
+      transform: translateY(0);
     }
 
     #boss-warning-title {
       font-family: 'Orbitron', 'Noto Sans JP', sans-serif;
-      font-size: clamp(36px, 9vw, 68px);
+      font-size: clamp(15px, 4vw, 26px);
       font-weight: 900;
       color: #ff1e38;
-      letter-spacing: 0.16em;
-      text-shadow: 0 0 22px #ff1e38, 0 0 44px #990012, 3px 3px 0 #000;
-      line-height: 1.1;
-      margin-bottom: 6px;
+      letter-spacing: 0.14em;
+      text-shadow: 0 0 8px #ff1e38, 1px 1px 0 #000;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     #boss-warning-sub {
-      font-size: clamp(20px, 5vw, 32px);
+      font-size: clamp(9px, 2.4vw, 14px);
       font-weight: 900;
-      color: #ff5e78;
-      letter-spacing: 0.1em;
-      text-shadow: 0 2px 12px #000;
+      color: #ff8a9c;
+      letter-spacing: 0.08em;
+      text-shadow: 0 1px 4px #000;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Phase D: Top-Center Boss Horizontal HP Bar & Chapter 4 Survival Timer */
@@ -1881,7 +1836,7 @@
     </p>
 
     <div class="guide-grid">
-      <div>📱 <strong>スマホ</strong>：画面スワイプ（左右移動・上下でジャンプ/スライド）＆下部回避ボタン対応</div>
+      <div>📱 <strong>iPhone / スマホ</strong>：画面スワイプ（左右移動・上下でジャンプ/スライド）＆下部回避ボタン対応</div>
       <div class="kb-hint">💻 <strong>PC操作</strong>：<span class="key-badge">A/D</span>移動 <span class="key-badge">W</span>ジャンプ <span class="key-badge">S</span>スライド <span class="key-badge">Space</span>射撃 <span class="key-badge">Shift</span>緊急回避</div>
       <div>🔫 <strong>ショットガン弾薬増量</strong>：大通りに落ちている黄色い弾薬箱でガンガン撃てる！</div>
       <div>👗 <strong>衣装＆物理揺れ</strong>：VRM SpringBoneで髪とスカートが疾走に合わせて揺れる！</div>
@@ -1901,7 +1856,6 @@
       <button class="btn-secondary" id="toggle-story-btn" style="border-color:#6fd6ff;">📖 ストーリーを表示：ON</button>
       <button class="btn-secondary" id="open-credit-btn" style="border-color:#ff4d6d;">📜 クレジット</button>
     </div>
-    <a href="https://apps.apple.com/jp/app/tokyo-dead-run/id6825663927" target="_blank" rel="noopener" style="display:inline-block; margin-top:10px; font-size:12px; color:#9fb3c8; text-decoration:underline; opacity:0.85;">App Storeでアプリ版を見る</a>
   </div>
 
   <!-- Costume Closet Screen (3D Full-Body Showcase) -->
@@ -1937,8 +1891,8 @@
 
       <!-- Sub Action Row: IAP All Costumes + Restore Purchases -->
       <div class="closet-btn-row-sub">
-        <button class="btn-secondary closet-btn-iap" id="buy-all-costumes-btn" style="display:none">👑 全衣装セット ¥300</button>
-        <button class="btn-secondary closet-btn-restore" id="restore-purchases-btn" style="display:none">購入を復元</button>
+        <button class="btn-secondary closet-btn-iap" id="buy-all-costumes-btn">👑 全衣装セット ¥300</button>
+        <button class="btn-secondary closet-btn-restore" id="restore-purchases-btn">購入を復元</button>
       </div>
     </div>
   </div>
@@ -2061,13 +2015,13 @@
       INTERSTITIAL: ADS_USE_TEST_IDS ? ADMOB_TEST_IDS.INTERSTITIAL : ADMOB_PROD_IDS.INTERSTITIAL,
       REWARDED: ADS_USE_TEST_IDS ? ADMOB_TEST_IDS.REWARDED : ADMOB_PROD_IDS.REWARDED
     };
-    export const IAP_ALL_COSTUMES_ID = 'web.allcostumes';
+    export const IAP_ALL_COSTUMES_ID = 'com.hayatosuzuki.tokyodeadrun.allcostumes';
     export const AUTO_OPEN_CLOSET_ON_BOOT = false;
 
     // ============================================================================
     // 0. PHASE A, B, C, D: CHAPTERS, SCENERY, STORY, BOSSES & RANK CONFIGURATION
     // ============================================================================
-    const DEBUG = false; // true のときキーボードの 1〜5 で各章へジャンプ可能
+    const DEBUG = true; // true のときキーボードの 1〜5 で各章へジャンプ可能
     const CHAPTER_SKY_TRANSITION_DURATION = 2.0; // 空と霧の色が切り替わる時間（秒）
 
     const CHAPTERS = [
@@ -2227,11 +2181,13 @@
 
     // Phase D: ボス戦データ定数・攻撃パラメータ・章クリアランク計算定数
     const BOSSES = {
-      1: { name: "DJゾンビ",       model: "male", scale: 1.8, hp: 60,  speed: 2.0, color: 0xa34fff, attack: "charge" },
-      2: { name: "ネオンの巨漢",   model: "male", scale: 2.0, hp: 90,  speed: 1.8, color: 0xff2a5a, attack: "charge" },
-      3: { name: "トンネルの双子", model: "male", scale: 1.6, hp: 50,  speed: 2.2, color: 0x4fff7f, attack: "charge", count: 2 },
+      // ヒット数は維持（1=5 / 2=6 / 3=7合算 / 4=なし / 5=14）。攻撃パターンだけ段階強化。
+      // attack: charge | spit | slam | mix（patternsを順番に回す） / guardian（最終・低HPで激怒）
+      1: { name: "DJゾンビ",       model: "male", scale: 1.8, hits: 5,  speed: 2.2, color: 0xa34fff, attack: "charge",   period: 2.35, damage: 24 },
+      2: { name: "ネオンの巨漢",   model: "male", scale: 2.0, hits: 6,  speed: 2.0, color: 0xff2a5a, attack: "mix",      period: 2.15, damage: 28, patterns: ["spit", "charge"] },
+      3: { name: "トンネルの双子", model: "male", scale: 1.6, hits: 7,  speed: 2.4, color: 0x4fff7f, attack: "charge",   period: 1.95, damage: 22, count: 2 },
       4: null,
-      5: { name: "タワーの番人",   model: "male", scale: 2.5, hp: 200, speed: 1.5, color: 0xff6a2a, attack: "slam" },
+      5: { name: "タワーの番人",   model: "male", scale: 2.5, hits: 14, speed: 1.85, color: 0xff6a2a, attack: "guardian", period: 2.4,  damage: 32, patterns: ["slam", "spit", "charge", "spit"] },
     };
 
     const RANK_RULES = {
@@ -2253,19 +2209,30 @@
     };
 
     const STORAGE_KEY_BEST_RANK_PREFIX = 'tdr_best_rank_ch'; // tdr_best_rank_ch1 〜 tdr_best_rank_ch5
-    const BOSS_SHOTGUN_DAMAGE = 15;          // ボスに対するショットガン1発あたりのダメージ（HP60〜200に合わせて調整）
-    const BOSS_BASE_Z = -19.0;               // ボスがプレイヤー前方に保つ基準Z座標
-    const BOSS_WARNING_BANNER_DURATION = 2.0;// 「BOSS」＋名前を中央に表示する秒数（2秒）
-    const BOSS_CHARGE_PERIOD = 3.0;          // "charge"（突進）：3秒に1回（うち突進前1秒間赤点滅の合図）
-    const BOSS_CHARGE_WARN_DURATION = 1.0;   // 突進前の赤点滅合図：1秒間
-    const BOSS_CHARGE_RUSH_DURATION = 0.65;  // プレイヤーへ向かって突っ込む時間
-    const BOSS_CHARGE_DAMAGE = 28;           // 突進に当たったときのダメージ
-    const BOSS_SLAM_PERIOD = 4.0;            // "slam"（たたきつけ）：4秒に1回（うち前1秒間足元に赤い円）
-    const BOSS_SLAM_WARN_DURATION = 1.0;     // たたきつけ前の赤い円の合図：1秒間
-    const BOSS_SLAM_RADIUS = 3.5;            // たたきつけ赤い円の半径(m)
-    const BOSS_SLAM_DAMAGE = 34;             // たたきつけ円内にいたときのダメージ
+    const BOSS_SHOTGUN_DAMAGE = 15;          // ボスに対するショットガン1発あたりのダメージ（ボスHP = hits × 15）
+    const BOSS_BASE_Z = -10.5;               // ボスがプレイヤー前方に保つ基準Z（以前-19だと遠すぎて攻撃感が薄かった）
+    const BOSS_WARNING_BANNER_DURATION = 1.5;// 「BOSS」＋名前を画面上部の帯に表示する秒数（1.5秒、その後フェードアウト）
+    // ボス1体分のHP：hits（合計命中数）を体数で分け、端数は先頭の個体に足す（例：双子7発 → 4発＋3発）
+    function getBossUnitHp(bossConfig, unitIndex) {
+      const count = bossConfig.count || 1;
+      const totalHits = bossConfig.hits || 1;
+      const base = Math.floor(totalHits / count);
+      const extra = unitIndex < (totalHits % count) ? 1 : 0;
+      return (base + extra) * BOSS_SHOTGUN_DAMAGE;
+    }
+    const BOSS_CHARGE_WARN_DURATION = 0.85;  // 突進前の赤点滅＋足元ライン合図
+    const BOSS_CHARGE_RUSH_DURATION = 0.55;  // プレイヤーへ向かって突っ込む時間
+    const BOSS_CHARGE_HIT_Z = 2.6;           // |z| がこの値未満なら突進ヒット判定
+    const BOSS_CHARGE_HIT_X = 1.35;          // 突進の横方向ヒット半幅のベース
+    const BOSS_SPIT_WARN_DURATION = 0.80;    // 弾発射前の予告
+    const BOSS_SPIT_FLIGHT_DURATION = 0.55;  // 弾の飛行時間
+    const BOSS_SPIT_HIT_X = 1.15;            // 弾の横ヒット半幅
+    const BOSS_SLAM_WARN_DURATION = 0.90;    // たたきつけ前の赤い円の合図
+    const BOSS_SLAM_RADIUS = 3.6;            // たたきつけ赤い円の半径(m)
+    const BOSS_IDLE_MIN = 0.35;              // 攻撃と攻撃のあいだの最短待機
     const BOSS_DEFEAT_SLOWMO_TIME = 0.5;     // ボスを倒したとき画面を0.5秒だけスローにする
     const BOSS_DEFEAT_FALL_TIME = 1.35;      // ボスが後ろに倒れてゆっくり消える時間
+    const BOSS_ENRAGE_HP_RATIO = 0.5;        // 最終ボスが激怒に入るHP比率
     const CHAPTER4_SURVIVAL_TIME = 60.0;     // 第4章の生き残りモード：60秒間
     // 自動照準（AUTO_AIM）：前方の同列ゾンビを自動でロックオンして狙う
     const AUTO_AIM = { range: 30, laneHalfWidth: 1.6, minAhead: 1.0 };
@@ -2349,7 +2316,7 @@
         vrmUrl: './models/heroine_winter.vrm',
         swatch: 'linear-gradient(135deg, #d4a373, #3d2516)',
         price: 1500,
-        unlocked: true,
+        unlocked: false,
         colors: null
       },
       {
@@ -2361,7 +2328,7 @@
         vrmUrl: './models/heroine_shibuya.vrm',
         swatch: 'linear-gradient(135deg, #00f5d4, #ff2a85)',
         price: 3000,
-        unlocked: true,
+        unlocked: false,
         colors: null
       },
       {
@@ -2373,7 +2340,7 @@
         vrmUrl: './models/heroine_kabukicho.vrm',
         swatch: 'linear-gradient(135deg, #181822, #b5179e)',
         price: 5000,
-        unlocked: true,
+        unlocked: false,
         colors: null
       },
       {
@@ -2385,7 +2352,7 @@
         vrmUrl: './models/heroine_tokyotower.vrm',
         swatch: 'linear-gradient(135deg, #ffffff, #e6192e)',
         price: 8000,
-        unlocked: true,
+        unlocked: false,
         colors: null
       }
     ];
@@ -2651,6 +2618,10 @@
       if (audio && typeof audio.resume === 'function') {
         audio.resume();
       }
+      if (audio && typeof audio.ensureRunning === 'function') {
+        audio.ensureRunning();
+      }
+      resetPointerInput('adDismiss');
     }
 
     async function initAdMob() {
@@ -2885,7 +2856,6 @@
     }
 
     function isEndlessUnlocked() {
-      return true; // ブラウザ版: エンドレス最初から解放
       try {
         return localStorage.getItem(STORAGE_KEY_ENDLESS_UNLOCKED) === 'true';
       } catch (_) {
@@ -2983,7 +2953,7 @@
 
       init() {
         if (this.isStarted) {
-          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+          this.ensureRunning();
           return;
         }
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2994,6 +2964,7 @@
         this.masterGain.connect(this.ctx.destination);
         this.isStarted = true;
         this.startAmbientDrone();
+        this.ensureRunning();
       }
 
       pause() {
@@ -3002,10 +2973,17 @@
         }
       }
 
-      resume() {
-        if (this.ctx && this.ctx.state === 'suspended') {
+      // iOS WKWebView may leave AudioContext in 'suspended' or 'interrupted'
+      ensureRunning() {
+        if (!this.ctx) return;
+        const st = this.ctx.state;
+        if (st === 'suspended' || st === 'interrupted') {
           this.ctx.resume().catch(() => {});
         }
+      }
+
+      resume() {
+        this.ensureRunning();
       }
 
       startAmbientDrone() {
@@ -5917,6 +5895,113 @@
     slamRingMesh.position.y = 0.08;
     bossSlamCircleGroup.add(slamRingMesh);
 
+    // 突進予告：狙ったレーンに細い赤い帯を出す（タッチ操作でも避けやすいよう短く点滅）
+    const bossChargeLaneGroup = new THREE.Group();
+    bossChargeLaneGroup.visible = false;
+    scene.add(bossChargeLaneGroup);
+    const chargeLaneGeo = new THREE.PlaneGeometry(1.6, 12.5);
+    const chargeLaneMat = new THREE.MeshBasicMaterial({
+      color: 0xff1e38,
+      transparent: true,
+      opacity: 0.28,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const chargeLaneMesh = new THREE.Mesh(chargeLaneGeo, chargeLaneMat);
+    chargeLaneMesh.rotation.x = -Math.PI / 2;
+    chargeLaneMesh.position.set(0, 0.05, -5.5);
+    bossChargeLaneGroup.add(chargeLaneMesh);
+
+    // ボス弾（スピット）プール
+    const bossProjectilePool = [];
+    const bossProjectiles = [];
+    const spitBallGeo = new THREE.SphereGeometry(0.38, 12, 10);
+    function acquireBossProjectile() {
+      let p = bossProjectilePool.pop();
+      if (!p) {
+        const mat = new THREE.MeshBasicMaterial({ color: 0xff6a2a, transparent: true, opacity: 0.95 });
+        const mesh = new THREE.Mesh(spitBallGeo, mat);
+        mesh.visible = false;
+        scene.add(mesh);
+        // 足元の着弾予告リング
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0xffbe0b, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false });
+        const ring = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.95, 24), ringMat);
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.07;
+        scene.add(ring);
+        p = { mesh, ring, active: false, phase: 'warn', timer: 0, start: new THREE.Vector3(), targetX: 0, damage: 20, dealt: false };
+      }
+      return p;
+    }
+    function releaseBossProjectile(p) {
+      p.active = false;
+      p.mesh.visible = false;
+      p.ring.visible = false;
+      bossProjectilePool.push(p);
+    }
+    function clearBossProjectiles() {
+      for (let i = bossProjectiles.length - 1; i >= 0; i--) {
+        releaseBossProjectile(bossProjectiles[i]);
+      }
+      bossProjectiles.length = 0;
+      bossChargeLaneGroup.visible = false;
+    }
+    function spawnBossSpit(fromPos, targetX, damage) {
+      const p = acquireBossProjectile();
+      p.active = true;
+      p.phase = 'warn';
+      p.timer = 0;
+      p.start.copy(fromPos);
+      p.start.y = Math.max(1.2, fromPos.y + 1.4);
+      p.targetX = targetX;
+      p.damage = damage;
+      p.dealt = false;
+      p.mesh.position.copy(p.start);
+      p.mesh.visible = true;
+      p.ring.position.set(targetX, 0.07, 0);
+      p.ring.visible = true;
+      bossProjectiles.push(p);
+      return p;
+    }
+    function updateBossProjectiles(dt, now) {
+      for (let i = bossProjectiles.length - 1; i >= 0; i--) {
+        const p = bossProjectiles[i];
+        if (!p.active) { bossProjectiles.splice(i, 1); continue; }
+        p.timer += dt;
+        if (p.phase === 'warn') {
+          const pulse = 0.5 + 0.5 * Math.sin(now * 0.04);
+          p.ring.material.opacity = 0.25 + pulse * 0.4;
+          p.mesh.scale.setScalar(0.85 + pulse * 0.25);
+          // 予告中も少し上下に揺れる
+          p.mesh.position.y = p.start.y + Math.sin(now * 0.02) * 0.12;
+          if (p.timer >= BOSS_SPIT_WARN_DURATION) {
+            p.phase = 'fly';
+            p.timer = 0;
+            p.ring.visible = false;
+            audio.playZombieGrowl(false);
+          }
+        } else if (p.phase === 'fly') {
+          const t = Math.min(1, p.timer / BOSS_SPIT_FLIGHT_DURATION);
+          const ease = t * t * (3 - 2 * t);
+          p.mesh.position.x = p.start.x + (p.targetX - p.start.x) * ease;
+          p.mesh.position.z = p.start.z + (0.2 - p.start.z) * ease;
+          p.mesh.position.y = p.start.y + (0.9 - p.start.y) * ease + Math.sin(ease * Math.PI) * 1.1;
+          if (!p.dealt && t >= 0.72) {
+            const dx = Math.abs(state.playerX - p.targetX);
+            if (dx <= BOSS_SPIT_HIT_X && state.playerY < 1.25 && !state.isDashing) {
+              p.dealt = true;
+              applyPlayerDamage(p.damage, `💥 ボス弾ヒット!! -${p.damage} HP`);
+            }
+          }
+          if (t >= 1) {
+            if (!p.dealt) addFeedPopup('✨ 弾を回避！', '#00f5d4');
+            releaseBossProjectile(p);
+            bossProjectiles.splice(i, 1);
+          }
+        }
+      }
+    }
+
     // 章ごとの記録（かかった時間・倒したゾンビの数・受けたダメージ合計）
     const chapterStats = {
       timeSec: 0,
@@ -6052,17 +6137,21 @@
         poseBones,
         isVRM0,
         materials,
-        hp: bossConfig.hp,
-        maxHp: bossConfig.hp,
+        hp: getBossUnitHp(bossConfig, unitIndex),
+        maxHp: getBossUnitHp(bossConfig, unitIndex),
         dead: false,
         deathTimer: 0,
         hitFlashTimer: 0,
         phase: unitIndex * 1.6,
         baseOffsetX,
         attackState: 'idle', // 'idle' | 'warn' | 'action' | 'recover'
-        stateTimer: unitIndex * 1.2, // 双子ボスの突進タイミングをずらす
+        // 出現直後にすぐ予告へ入れるよう、待機をほぼ使い切った状態で開始（双子はずらす）
+        stateTimer: 10 + unitIndex * 0.55,
         lockedPlayerX: baseOffsetX,
         dealtDamageThisAttack: false,
+        patternIndex: unitIndex % ((bossConfig.patterns && bossConfig.patterns.length) || 1),
+        currentAttack: null,
+        enraged: false,
         radius: 0.62 * bossConfig.scale,
         height: 1.90 * bossConfig.scale
       };
@@ -6153,6 +6242,7 @@
       // 修正1: visible は変えず intensity だけを 0 にする
       bossPointLight.intensity = 0;
       bossSlamCircleGroup.visible = false;
+      clearBossProjectiles();
 
       if (bossHudEl) {
         bossHudEl.classList.add('hidden');
@@ -6196,7 +6286,7 @@
       bossFpsStats.fpsSamples = [];
 
       const count = bossConfig.count || 1;
-      bossState.totalMaxHp = bossConfig.hp * count;
+      bossState.totalMaxHp = (bossConfig.hits || 1) * BOSS_SHOTGUN_DAMAGE;
 
       for (let i = 0; i < count; i++) {
         const unit = createBossUnit(bossConfig, i, count);
@@ -6214,7 +6304,7 @@
       }
       updateBossHUD();
 
-      // 画面中央に「BOSS」とボスの名前を2秒間大きく表示する（赤い文字）
+      // 画面上部の細い帯に「BOSS」とボスの名前を1.5秒表示する（赤い文字、下のゲーム画面は透けて見える）
       showBossOrModeBanner('BOSS', bossConfig.name, '#ff1e38', BOSS_WARNING_BANNER_DURATION * 1000);
       audio.playZombieGrowl(false);
     }
@@ -6269,15 +6359,15 @@
     function applyBossPose(unit, attackType) {
       if (!unit.bones) return;
       applyZombieWalkPose(unit);
+      const atk = unit.currentAttack || attackType;
+      if (atk !== 'slam' && atk !== 'spit' && atk !== 'charge') return;
 
-      if (attackType === 'slam') {
-        const bones = unit.bones;
-        const poseBones = unit.poseBones;
-        // applyZombieWalkPose 内で一度 finishZombiePose がかかっているため一旦戻して上書き
-        finishZombiePose(poseBones, unit.isVRM0);
+      const bones = unit.bones;
+      const poseBones = unit.poseBones;
+      finishZombiePose(poseBones, unit.isVRM0);
 
+      if (atk === 'slam' || atk === 'spit') {
         if (unit.attackState === 'warn') {
-          // たたきつけ前の1秒間：両腕を高く振り上げる
           if (bones.spine) bones.spine.rotation.x = -0.18;
           if (bones.chest) bones.chest.rotation.x = -0.15;
           if (bones.leftUpperArm) {
@@ -6288,8 +6378,7 @@
             bones.rightUpperArm.rotation.z = 1.05;
             bones.rightUpperArm.rotation.x = -2.65;
           }
-        } else if (unit.attackState === 'action') {
-          // 地面をたたく瞬間：前傾して両腕を強く振り下ろす
+        } else if (unit.attackState === 'action' && atk === 'slam') {
           if (bones.spine) bones.spine.rotation.x = 0.65;
           if (bones.chest) bones.chest.rotation.x = 0.35;
           if (bones.leftUpperArm) {
@@ -6301,15 +6390,18 @@
             bones.rightUpperArm.rotation.x = -0.35;
           }
         }
-
-        finishZombiePose(poseBones, unit.isVRM0);
+      } else if (atk === 'charge' && unit.attackState === 'action') {
+        if (bones.spine) bones.spine.rotation.x = 0.35;
+        if (bones.chest) bones.chest.rotation.x = 0.2;
       }
+      finishZombiePose(poseBones, unit.isVRM0);
     }
 
     // ボスの体の色更新（被弾時の一瞬白く光る演出 ＆ "charge"突進前1秒間の赤点滅合図）
     function updateBossUnitVisuals(unit, attackType, now) {
       const isHitFlash = unit.hitFlashTimer > 0;
-      const isChargeWarn = !isHitFlash && attackType === 'charge' && unit.attackState === 'warn';
+      const warnAtk = unit.currentAttack || attackType;
+      const isChargeWarn = !isHitFlash && unit.attackState === 'warn' && (warnAtk === 'charge' || warnAtk === 'spit');
       const blinkRed = isChargeWarn && (Math.sin(now * 0.045) > 0);
 
       for (let i = 0; i < unit.materials.length; i++) {
@@ -6356,6 +6448,61 @@
     }
 
     // ボス戦の毎フレーム更新（realDt はスロー前の実時間秒、dt はスロー適用後のゲーム内秒）
+    function getBossPeriod(bossConfig, unit) {
+      let period = bossConfig.period || 2.4;
+      if (unit && unit.enraged) period *= 0.62;
+      return Math.max(1.15, period);
+    }
+
+    function getBossDamage(bossConfig, unit, kind) {
+      let dmg = bossConfig.damage || 24;
+      if (kind === 'slam') dmg = Math.round(dmg * 1.15);
+      if (kind === 'spit') dmg = Math.round(dmg * 0.85);
+      if (unit && unit.enraged) dmg = Math.round(dmg * 1.15);
+      return dmg;
+    }
+
+    function pickBossAttack(bossConfig, unit) {
+      const mode = bossConfig.attack || 'charge';
+      if (mode === 'charge' || mode === 'spit' || mode === 'slam') return mode;
+      const patterns = bossConfig.patterns && bossConfig.patterns.length
+        ? bossConfig.patterns
+        : ['charge'];
+      const idx = unit.patternIndex % patterns.length;
+      unit.patternIndex = (unit.patternIndex + 1) % patterns.length;
+      return patterns[idx];
+    }
+
+    function beginBossAttack(unit, bossConfig, maxBossX) {
+      const atk = pickBossAttack(bossConfig, unit);
+      unit.currentAttack = atk;
+      unit.attackState = 'warn';
+      unit.stateTimer = 0;
+      unit.dealtDamageThisAttack = false;
+      unit.lockedPlayerX = Math.max(-maxBossX, Math.min(maxBossX, state.playerX));
+
+      if (atk === 'charge') {
+        bossSlamCircleGroup.visible = false;
+        bossChargeLaneGroup.position.set(unit.lockedPlayerX, 0, 0);
+        bossChargeLaneGroup.visible = true;
+      } else if (atk === 'slam') {
+        bossChargeLaneGroup.visible = false;
+        bossSlamCircleGroup.position.set(unit.lockedPlayerX, 0, 0);
+        bossSlamCircleGroup.visible = true;
+      } else if (atk === 'spit') {
+        bossChargeLaneGroup.visible = false;
+        bossSlamCircleGroup.visible = false;
+        const from = unit.group.position.clone();
+        spawnBossSpit(from, unit.lockedPlayerX, getBossDamage(bossConfig, unit, 'spit'));
+        if (unit.enraged) {
+          // 激怒時は左右にもう1発
+          const roadW = sceneryRuntime.roadWidth || ROAD_WIDTH;
+          const side = Math.max(-maxBossX, Math.min(maxBossX, unit.lockedPlayerX + (Math.random() < 0.5 ? -2.2 : 2.2)));
+          spawnBossSpit(from, side, getBossDamage(bossConfig, unit, 'spit'));
+        }
+      }
+    }
+
     function updateBossBattle(dt, realDt, now) {
       if (!bossState.active || !bossState.config) return;
 
@@ -6370,6 +6517,7 @@
       // ボスが倒された後の「後ろに倒れてゆっくり消える」演出
       if (bossState.defeated) {
         bossState.defeatTimer += realDt;
+        clearBossProjectiles();
         for (let i = 0; i < bossState.units.length; i++) {
           const u = bossState.units[i];
           u.hitFlashTimer = 0;
@@ -6392,6 +6540,20 @@
         return;
       }
 
+      // 最終ボス激怒判定（合計HPが半分以下）
+      if (bossConfig.attack === 'guardian') {
+        let cur = 0;
+        for (let i = 0; i < bossState.units.length; i++) cur += Math.max(0, bossState.units[i].hp);
+        const enragedNow = bossState.totalMaxHp > 0 && (cur / bossState.totalMaxHp) <= BOSS_ENRAGE_HP_RATIO;
+        for (let i = 0; i < bossState.units.length; i++) {
+          const u = bossState.units[i];
+          if (enragedNow && !u.enraged && !u.dead) {
+            u.enraged = true;
+            addFeedPopup('⚠️ タワーの番人 激怒!! 攻撃が速くなる！', '#ff1e38');
+          }
+        }
+      }
+
       // ボス戦中に弾切れで詰まないよう定期的にショットガン弾薬箱を落とす
       bossState.ammoDropTimer -= dt;
       if (bossState.ammoDropTimer <= 0) {
@@ -6406,9 +6568,12 @@
         entities.push(pMesh);
       }
 
+      updateBossProjectiles(dt, now);
+
       let lightX = 0;
       let lightZ = BOSS_BASE_Z;
       let aliveCount = 0;
+      const introLock = bossState.introBannerTimer > 0;
 
       for (let i = 0; i < bossState.units.length; i++) {
         const unit = bossState.units[i];
@@ -6424,106 +6589,113 @@
         aliveCount++;
         unit.hitFlashTimer = Math.max(0, unit.hitFlashTimer - realDt);
         unit.phase += dt * (3.5 * bossConfig.speed);
-        unit.stateTimer += dt;
+        if (!introLock) unit.stateTimer += dt;
 
-        if (bossConfig.attack === 'charge') {
-          // "charge"（突進）：3秒に1回（2秒間距離を保ち追尾 → 1秒間赤点滅の合図 → プレイヤーへ高速突進）
-          const idleDuration = BOSS_CHARGE_PERIOD - BOSS_CHARGE_WARN_DURATION; // 2.0秒
-          if (unit.attackState === 'idle') {
-            const desiredX = Math.max(-maxBossX, Math.min(maxBossX, state.playerX + unit.baseOffsetX));
-            unit.group.position.x += (desiredX - unit.group.position.x) * Math.min(1, dt * bossConfig.speed * 1.6);
-            unit.group.position.z += (BOSS_BASE_Z - unit.group.position.z) * Math.min(1, dt * 6.0);
+        const period = getBossPeriod(bossConfig, unit);
+        const idleDuration = Math.max(BOSS_IDLE_MIN, period - BOSS_CHARGE_WARN_DURATION);
 
-            if (unit.stateTimer >= idleDuration) {
-              unit.attackState = 'warn';
-              unit.stateTimer = 0;
-              unit.lockedPlayerX = Math.max(-maxBossX, Math.min(maxBossX, state.playerX));
-              unit.dealtDamageThisAttack = false;
-            }
-          } else if (unit.attackState === 'warn') {
-            // 突っ込む前の1秒間：狙ったX位置へ寄りながら体を赤く点滅させる
-            unit.group.position.x += (unit.lockedPlayerX - unit.group.position.x) * Math.min(1, dt * 6.0);
-            unit.group.position.z = BOSS_BASE_Z;
-
-            if (unit.stateTimer >= BOSS_CHARGE_WARN_DURATION) {
-              unit.attackState = 'action';
-              unit.stateTimer = 0;
-              audio.playZombieGrowl(false);
-            }
-          } else if (unit.attackState === 'action') {
-            // プレイヤーに向かって速く突っ込んでくる
-            const p = Math.min(1.0, unit.stateTimer / BOSS_CHARGE_RUSH_DURATION);
-            unit.group.position.z = BOSS_BASE_Z + (1.5 - BOSS_BASE_Z) * p;
-
-            if (!unit.dealtDamageThisAttack && Math.abs(unit.group.position.z) < 1.8) {
-              const dx = Math.abs(unit.group.position.x - state.playerX);
-              if (dx < 0.75 + unit.radius * 0.55 && !state.isDashing) {
-                unit.dealtDamageThisAttack = true;
-                applyPlayerDamage(BOSS_CHARGE_DAMAGE, `💥 ${bossConfig.name}の突進!! -${BOSS_CHARGE_DAMAGE} HP`);
-              }
-            }
-
-            if (unit.stateTimer >= BOSS_CHARGE_RUSH_DURATION) {
-              unit.attackState = 'recover';
-              unit.stateTimer = 0;
-            }
-          } else if (unit.attackState === 'recover') {
-            // 突進後、前方の定位置へ戻る
-            const p = Math.min(1.0, unit.stateTimer / 0.55);
-            unit.group.position.z = 1.5 + (BOSS_BASE_Z - 1.5) * p;
-            if (unit.stateTimer >= 0.55) {
-              unit.attackState = 'idle';
-              unit.stateTimer = 0;
+        // 待機中はプレイヤーを追尾して手前に居座る
+        if (unit.attackState === 'idle') {
+          bossChargeLaneGroup.visible = false;
+          if (bossConfig.attack !== 'guardian' || !(bossState.units.some(u => !u.dead && u.attackState === 'warn' && u.currentAttack === 'slam'))) {
+            // slam予告中以外は円を消す（双子で片方がslamのときのため guardian以外は常に消してOK）
+            if (!(unit.currentAttack === 'slam' && unit.attackState === 'warn')) {
+              // keep slam circle controlled by active warn unit below
             }
           }
-        } else if (bossConfig.attack === 'slam') {
-          // "slam"（たたきつけ）：4秒に1回（3秒間追尾 → 1秒間腕を振り上げ足元に赤い円を表示 → 地面をたたく）
-          const idleDuration = BOSS_SLAM_PERIOD - BOSS_SLAM_WARN_DURATION; // 3.0秒
-          if (unit.attackState === 'idle') {
-            bossSlamCircleGroup.visible = false;
-            const desiredX = Math.max(-maxBossX, Math.min(maxBossX, state.playerX));
-            unit.group.position.x += (desiredX - unit.group.position.x) * Math.min(1, dt * bossConfig.speed * 1.4);
-            unit.group.position.z = BOSS_BASE_Z;
+          const desiredX = Math.max(-maxBossX, Math.min(maxBossX, state.playerX + unit.baseOffsetX * 0.35));
+          unit.group.position.x += (desiredX - unit.group.position.x) * Math.min(1, dt * bossConfig.speed * 1.8);
+          unit.group.position.z += (BOSS_BASE_Z - unit.group.position.z) * Math.min(1, dt * 7.0);
 
-            if (unit.stateTimer >= idleDuration) {
-              unit.attackState = 'warn';
-              unit.stateTimer = 0;
-              unit.lockedPlayerX = state.playerX;
-              unit.dealtDamageThisAttack = false;
-              bossSlamCircleGroup.position.set(unit.lockedPlayerX, 0, 0);
-              bossSlamCircleGroup.visible = true;
-            }
-          } else if (unit.attackState === 'warn') {
-            // たたく前の1秒間：プレイヤーの足元に赤い円を表示して点滅させる
+          if (!introLock && unit.stateTimer >= idleDuration) {
+            beginBossAttack(unit, bossConfig, maxBossX);
+          }
+        } else if (unit.attackState === 'warn') {
+          const atk = unit.currentAttack || 'charge';
+          // 予告中は狙ったXへ寄る
+          unit.group.position.x += (unit.lockedPlayerX + unit.baseOffsetX * 0.15 - unit.group.position.x) * Math.min(1, dt * 6.5);
+          unit.group.position.z = BOSS_BASE_Z;
+
+          if (atk === 'charge') {
+            bossChargeLaneGroup.visible = true;
+            bossChargeLaneGroup.position.x = unit.lockedPlayerX;
+            chargeLaneMat.opacity = 0.22 + 0.2 * (0.5 + 0.5 * Math.sin(now * 0.05));
+          } else if (atk === 'slam') {
             bossSlamCircleGroup.visible = true;
             bossSlamCircleGroup.position.set(unit.lockedPlayerX, 0, 0);
             const pulse = 0.5 + 0.5 * Math.sin(now * 0.035);
             slamDiscMat.opacity = 0.25 + pulse * 0.35;
+          }
 
-            if (unit.stateTimer >= BOSS_SLAM_WARN_DURATION) {
-              unit.attackState = 'action';
+          const warnDur = atk === 'slam' ? BOSS_SLAM_WARN_DURATION
+            : (atk === 'spit' ? BOSS_SPIT_WARN_DURATION : BOSS_CHARGE_WARN_DURATION);
+          if (unit.stateTimer >= warnDur) {
+            unit.attackState = 'action';
+            unit.stateTimer = 0;
+            if (atk === 'charge') {
+              bossChargeLaneGroup.visible = false;
+              audio.playZombieGrowl(false);
+            } else if (atk === 'slam') {
+              // slam damage on action enter
+            } else if (atk === 'spit') {
+              // projectile already spawned; recover shortly
+            }
+          }
+        } else if (unit.attackState === 'action') {
+          const atk = unit.currentAttack || 'charge';
+          if (atk === 'charge') {
+            const p = Math.min(1.0, unit.stateTimer / BOSS_CHARGE_RUSH_DURATION);
+            unit.group.position.z = BOSS_BASE_Z + (1.4 - BOSS_BASE_Z) * p;
+            if (!unit.dealtDamageThisAttack && Math.abs(unit.group.position.z) < BOSS_CHARGE_HIT_Z) {
+              const dx = Math.abs(unit.group.position.x - state.playerX);
+              const hitW = BOSS_CHARGE_HIT_X + unit.radius * 0.45;
+              if (dx < hitW && !state.isDashing && state.playerY < 1.35) {
+                unit.dealtDamageThisAttack = true;
+                const chargeDmg = getBossDamage(bossConfig, unit, 'charge');
+                applyPlayerDamage(chargeDmg, `💥 ${bossConfig.name}の突進!! -${chargeDmg} HP`);
+              }
+            }
+            if (unit.stateTimer >= BOSS_CHARGE_RUSH_DURATION) {
+              unit.attackState = 'recover';
               unit.stateTimer = 0;
             }
-          } else if (unit.attackState === 'action') {
-            // 地面をたたく瞬間：円の中にいたらダメージ（回避中 !state.isDashing ならダメージ無効）
+          } else if (atk === 'slam') {
             if (!unit.dealtDamageThisAttack) {
               unit.dealtDamageThisAttack = true;
               bossSlamCircleGroup.visible = false;
-              state.shakeIntensity = 0.9;
+              state.shakeIntensity = 0.95;
               spawnBloodSplatter(new THREE.Vector3(unit.lockedPlayerX, 0, 0), 18);
-
               const dx = Math.abs(state.playerX - unit.lockedPlayerX);
+              const dmg = getBossDamage(bossConfig, unit, 'slam');
               if (dx <= BOSS_SLAM_RADIUS && state.playerY < 1.3 && !state.isDashing) {
-                applyPlayerDamage(BOSS_SLAM_DAMAGE, `💥 ${bossConfig.name}のたたきつけ!! -${BOSS_SLAM_DAMAGE} HP`);
+                applyPlayerDamage(dmg, `💥 ${bossConfig.name}のたたきつけ!! -${dmg} HP`);
               } else {
                 addFeedPopup('✨ SLAM DODGED!! 回避成功！', '#00f5d4');
               }
             }
-
-            if (unit.stateTimer >= 0.5) {
+            if (unit.stateTimer >= 0.45) {
               unit.attackState = 'idle';
               unit.stateTimer = 0;
+              unit.currentAttack = null;
             }
+          } else if (atk === 'spit') {
+            // 弾は updateBossProjectiles 側。本体は少し待って待機へ
+            if (unit.stateTimer >= 0.35) {
+              unit.attackState = 'idle';
+              unit.stateTimer = 0;
+              unit.currentAttack = null;
+            }
+          } else {
+            unit.attackState = 'idle';
+            unit.stateTimer = 0;
+          }
+        } else if (unit.attackState === 'recover') {
+          const p = Math.min(1.0, unit.stateTimer / 0.5);
+          unit.group.position.z = 1.4 + (BOSS_BASE_Z - 1.4) * p;
+          if (unit.stateTimer >= 0.5) {
+            unit.attackState = 'idle';
+            unit.stateTimer = 0;
+            unit.currentAttack = null;
           }
         }
 
@@ -6534,8 +6706,23 @@
         lightZ += unit.group.position.z;
       }
 
+      // slam円は誰もwarn中でなければ消す
+      let anySlamWarn = false;
+      let anyChargeWarn = false;
+      for (let i = 0; i < bossState.units.length; i++) {
+        const u = bossState.units[i];
+        if (u.dead) continue;
+        if (u.attackState === 'warn' && u.currentAttack === 'slam') anySlamWarn = true;
+        if (u.attackState === 'warn' && u.currentAttack === 'charge') anyChargeWarn = true;
+      }
+      if (!anySlamWarn) bossSlamCircleGroup.visible = false;
+      if (!anyChargeWarn) bossChargeLaneGroup.visible = false;
+
       if (aliveCount > 0) {
         bossPointLight.position.set(lightX / aliveCount, 3.4, (lightZ / aliveCount) + 2.2);
+        // 激怒中はライトを強く点滅
+        const anyEnraged = bossState.units.some(u => u.enraged && !u.dead);
+        bossPointLight.intensity = anyEnraged ? (4.8 + Math.sin(now * 0.03) * 1.4) : 4.2;
       }
     }
 
@@ -7749,6 +7936,7 @@
       }
       if (state.storyPaused) return;
       if (state.inCloset) {
+        if (isInteractiveTouchTarget(e.target)) return;
         isDraggingCloset = true;
         prevPointerX = e.clientX;
         return;
@@ -7789,6 +7977,42 @@
       }
     }
 
+    // Clear stuck touch / key / closet-drag state on every screen transition.
+    // Stale leftTouchId makes left-side movement die while shoot/dodge still work.
+    function resetPointerInput(reason) {
+      try {
+        leftTouchId = null;
+        leftSwipeTriggered = false;
+        leftTouchStartX = 0;
+        leftTouchStartY = 0;
+        leftTouchPrevX = 0;
+        leftTouchStartTime = 0;
+      } catch (_) {}
+      try { isDraggingCloset = false; } catch (_) {}
+      try {
+        keys.left = false;
+        keys.right = false;
+      } catch (_) {}
+      try {
+        if (mobileShootInterval) {
+          clearInterval(mobileShootInterval);
+          mobileShootInterval = null;
+        }
+      } catch (_) {}
+      try {
+        const shootBtn = document.getElementById('touch-btn-shoot');
+        if (shootBtn) shootBtn.classList.remove('active');
+      } catch (_) {}
+      if (typeof reason === 'string' && reason) {
+        try { console.log('[InputReset]', reason); } catch (_) {}
+      }
+    }
+
+    function isInteractiveTouchTarget(el) {
+      if (!el || !el.closest) return false;
+      return !!el.closest('button, a, input, select, textarea, [role="button"], .costume-card, .closet-bottom-section, .closet-header, .closet-cards-scroll, .btn-row, .modal-screen button');
+    }
+
     if (IS_MOBILE) {
       document.body.classList.add('is-mobile');
     }
@@ -7817,8 +8041,13 @@
 
     window.addEventListener('touchstart', (e) => {
       if (storyState.active || state.clearScreenOpen) return;
+      // Resume audio on any user gesture (iOS may have suspended/interrupted it)
+      if (typeof audio !== 'undefined' && audio.ensureRunning) audio.ensureRunning();
       for (let i = 0; i < e.changedTouches.length; i++) {
         const t = e.changedTouches[i];
+        const target = t.target || e.target;
+        // Never steal left-stick tracking from buttons / closet UI taps
+        if (isInteractiveTouchTarget(target)) continue;
         // 画面の左65%以内でのタッチを左手移動用として追跡
         if (leftTouchId === null && t.clientX < window.innerWidth * 0.65) {
           leftTouchId = t.identifier;
@@ -7865,6 +8094,28 @@
     }, { passive: true });
 
     window.addEventListener('touchend', (e) => {
+      // ALWAYS clear matching leftTouchId first (even if story/clear overlay is up),
+      // otherwise a stuck identifier permanently kills left-side movement.
+      let clearedLeft = false;
+      for (let i = 0; i < e.changedTouches.length; i++) {
+        const t = e.changedTouches[i];
+        if (t.identifier === leftTouchId) {
+          if (!storyState.active && !state.clearScreenOpen && !leftSwipeTriggered &&
+              (performance.now() - leftTouchStartTime < 350) &&
+              state.running && !state.isDown && !state.storyPaused) {
+            const totalDY = t.clientY - leftTouchStartY;
+            const totalDX = t.clientX - leftTouchStartX;
+            if (totalDY <= -40 && Math.abs(totalDY) > Math.abs(totalDX) * 0.8) {
+              triggerJump();
+            } else if (totalDY >= 40 && Math.abs(totalDY) > Math.abs(totalDX) * 0.8) {
+              triggerSlide();
+            }
+          }
+          leftTouchId = null;
+          clearedLeft = true;
+        }
+      }
+
       if (storyState.active || state.clearScreenOpen) return;
       // 章タイトルバナー表示中のスキップ処理
       if (state.running && state.storyPaused && chapterBannerTimerId && chapterBannerCallback) {
@@ -7876,22 +8127,6 @@
         if (typeof cb === 'function') cb();
         return;
       }
-
-      for (let i = 0; i < e.changedTouches.length; i++) {
-        const t = e.changedTouches[i];
-        if (t.identifier === leftTouchId) {
-          if (!leftSwipeTriggered && (performance.now() - leftTouchStartTime < 350) && state.running && !state.isDown && !state.storyPaused) {
-            const totalDY = t.clientY - leftTouchStartY;
-            const totalDX = t.clientX - leftTouchStartX;
-            if (totalDY <= -40 && Math.abs(totalDY) > Math.abs(totalDX) * 0.8) {
-              triggerJump();
-            } else if (totalDY >= 40 && Math.abs(totalDY) > Math.abs(totalDX) * 0.8) {
-              triggerSlide();
-            }
-          }
-          leftTouchId = null;
-        }
-      }
     }, { passive: true });
 
     window.addEventListener('touchcancel', (e) => {
@@ -7900,6 +8135,7 @@
           leftTouchId = null;
         }
       }
+      isDraggingCloset = false;
     }, { passive: true });
 
     // 右手側アクションボタン：射撃（連射）・緊急回避・視点切替
@@ -8081,13 +8317,15 @@
     }
 
     function openCostumeCloset() {
+      resetPointerInput('openCostume');
       setTouchControlsVisible(false);
       state.inCloset = true;
       state.closetYaw = 0; // Face the camera in closet!
       previewCostumeId = currentCostumeId;
       updateAllCoinDisplays();
       checkAllCostumesUnlocked();
-      showBannerAd();
+      // Hide banner while closet is open so bottom buttons (決定して戻る) are never covered
+      hideBannerAd();
       const hudEl = document.getElementById('hud');
       if (hudEl) hudEl.style.display = 'none';
       document.getElementById('title-screen').classList.add('hidden');
@@ -8098,6 +8336,7 @@
     }
 
     function closeCostumeCloset() {
+      resetPointerInput('closeCostume');
       setTouchControlsVisible(false);
       state.inCloset = false;
       modelYawGroup.rotation.y = Math.PI;
@@ -8107,6 +8346,7 @@
       document.getElementById('title-screen').classList.remove('hidden');
       showBannerAd();
       updateAllCoinDisplays();
+      if (typeof audio !== 'undefined' && audio.ensureRunning) audio.ensureRunning();
 
       // 装着中の解放済み衣装モデルに戻す
       const cur = COSTUMES.find(x => x.id === currentCostumeId && x.unlocked) || COSTUMES[0];
@@ -8117,17 +8357,38 @@
 
     document.getElementById('open-costume-btn').addEventListener('click', openCostumeCloset);
     document.getElementById('gameover-costume-btn').addEventListener('click', openCostumeCloset);
-    document.getElementById('close-costume-btn').addEventListener('click', closeCostumeCloset);
+    const closeCostumeBtn = document.getElementById('close-costume-btn');
+    if (closeCostumeBtn) {
+      let lastCloseAt = 0;
+      const onCloseCostume = (e) => {
+        const now = performance.now();
+        if (now - lastCloseAt < 400) {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
+          return;
+        }
+        lastCloseAt = now;
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        closeCostumeCloset();
+      };
+      closeCostumeBtn.addEventListener('click', onCloseCostume);
+      // iOS: touchend is more reliable than click when native banner overlays interfere
+      closeCostumeBtn.addEventListener('touchend', onCloseCostume, { passive: false });
+    }
     const buyAllBtn = document.getElementById('buy-all-costumes-btn');
     if (buyAllBtn) buyAllBtn.addEventListener('click', purchaseAllCostumesIAP);
     const restorePurchasesBtn = document.getElementById('restore-purchases-btn');
     if (restorePurchasesBtn) restorePurchasesBtn.addEventListener('click', () => restorePurchasesIAP(true));
 
     document.getElementById('open-credit-btn').addEventListener('click', () => {
+      resetPointerInput('openCredit');
       document.getElementById('title-screen').classList.add('hidden');
       document.getElementById('credit-screen').classList.remove('hidden');
     });
     document.getElementById('close-credit-btn').addEventListener('click', () => {
+      resetPointerInput('closeCredit');
       document.getElementById('credit-screen').classList.add('hidden');
       document.getElementById('title-screen').classList.remove('hidden');
     });
@@ -8264,8 +8525,10 @@
     let runCycle = 0;
 
     function startGame() {
+      resetPointerInput('startGame');
       hideBannerAd();
       audio.init();
+      if (audio.ensureRunning) audio.ensureRunning();
       closeStoryWindowSilently();
       hideChapterClearScreen();
       hideEndingScreen();
@@ -8366,8 +8629,10 @@
 
     // エンドレスモード開始処理
     function startEndlessGame() {
+      resetPointerInput('startEndless');
       hideBannerAd();
       audio.init();
+      if (audio.ensureRunning) audio.ensureRunning();
       closeStoryWindowSilently();
       hideChapterClearScreen();
       hideEndingScreen();
@@ -8814,6 +9079,12 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
         handleAppSuspend();
+      } else if (document.visibilityState === 'visible') {
+        resetPointerInput('visibilityVisible');
+        if (typeof audio !== 'undefined') {
+          if (audio.init) audio.init();
+          if (audio.ensureRunning) audio.ensureRunning();
+        }
       }
     });
 
@@ -8828,6 +9099,18 @@
         });
       }
     } catch (_) {}
+
+    // Lightweight debug/test hooks (read-only probes + input reset)
+    window.__tdrDebug = {
+      getState: () => state,
+      getBossState: () => bossState,
+      getBossProjectiles: () => bossProjectiles,
+      startBoss: (chapterId = 1) => startBossBattle(chapterId),
+      getAudioState: () => (audio && audio.ctx ? audio.ctx.state : null),
+      getLeftTouchId: () => leftTouchId,
+      resetPointerInput: (r) => resetPointerInput(r),
+      ensureAudio: () => { audio.init(); if (audio.ensureRunning) audio.ensureRunning(); return audio.ctx ? audio.ctx.state : null; }
+    };
 
     // 初期化時にタイトルボタン更新
     updateTitleRunButtons();
